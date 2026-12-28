@@ -25,21 +25,8 @@ A: 1998 (ISO). Then C++03, C++11, C++14, C++17, C++20, C++23, with a new standar
 Q: Which C++ standard is considered the start of "modern C++"?
 A: C++11.
 
-Q: What is the formal (ISO) name of C++20?
-A: ISO/IEC 14882:2020. The informal names come from the year of publication.
-
 Q: What is the core design philosophy of C and C++?
 A: "Trust the programmer": the language gives you freedom and won't stop you from doing dangerous things.
-
-Q: List the 7 steps of the C++ development process.
-A:
-1. Define the problem
-2. Determine how to solve it
-3. Write the program
-4. Compile
-5. Link
-6. Test
-7. Debug
 
 Q: What does the compiler do with each .cpp file?
 A: Checks it against the language rules (reporting errors), then translates it into an object file (`name.o` on GCC/Clang, `name.obj` on MSVC). Each .cpp file is compiled independently.
@@ -49,15 +36,6 @@ A: Combines all the object files (plus any libraries) into a single output file,
 
 Q: Which library is linked into every C++ program by default?
 A: The C++ Standard Library (which includes `<iostream>`).
-
-Q: What is the difference between testing and debugging?
-A: Testing checks whether the program works as expected. Debugging finds and fixes the errors (bugs) that testing reveals.
-
-Q: What four tools does an IDE typically bundle?
-A: A code editor, a compiler/build system, a linker, and a debugger (plus usually a plugin system).
-
-Q: What packages provide the C++ compiler toolchain on Debian/Ubuntu and on Arch Linux?
-A: `build-essential` on Debian/Ubuntu and `base-devel` on Arch.
 
 Q: Write the classic Hello World program in C++.
 A:
@@ -77,13 +55,6 @@ A:
 g++ -o HelloWorld HelloWorld.cpp
 ./HelloWorld
 ```
-
-Q: In an IDE, what is the difference between Build, Clean, Rebuild, and Compile?
-A:
-- **Build**: compiles only the files that changed, then links
-- **Clean**: deletes cached object files and executables
-- **Rebuild**: Clean, then Build (everything is recompiled)
-- **Compile**: compiles a single file, without linking
 
 Q: What does a linker error like "unresolved external symbol _main" usually mean?
 A: The linker couldn't find a `main()` function, either because it isn't defined or because the file containing it isn't part of the build.
@@ -107,14 +78,11 @@ A: `-O0`: no optimization (the default; good for debugging). `-O2`: the recommen
 Q: What are compiler extensions, and should you use them?
 A: Non-standard behavior a particular compiler allows. Code that relies on them may not compile with other compilers, so the best practice is to disable them.
 
-Q: How do you disable compiler extensions in GCC/Clang and in Visual Studio?
-A: GCC/Clang: `-pedantic-errors`. Visual Studio: set Conformance mode to `Yes (/permissive-)`.
+Q: How do you disable compiler extensions in GCC/Clang?
+A: GCC/Clang: `-pedantic-errors`.
 
 Q: What is the difference between a compiler error and a compiler warning?
 A: An error stops compilation. A warning flags code that's probably wrong but lets compilation continue.
-
-Q: What does it mean for a program to be "ill-formed"?
-A: The code definitely violates the language rules, so the compiler must reject it (or at least report a diagnostic).
 
 Q: Which GCC warning flags does learncpp recommend enabling?
 A:
@@ -122,11 +90,8 @@ A:
 -Wall -Weffc++ -Wextra -Wconversion -Wsign-conversion
 ```
 
-Q: How do you make the compiler treat warnings as errors in GCC and in Visual Studio?
-A: GCC/Clang: `-Werror`. Visual Studio: `/WX`.
-
-Q: Which warning level should you use in Visual Studio, and why not `/Wall`?
-A: Level 4 (`/W4`). `/Wall` is too noisy, since it also produces warnings from the standard library headers. Add `/w44365` to get signed/unsigned conversion warnings.
+Q: How do you make the compiler treat warnings as errors in GCC?
+A: GCC/Clang: `-Werror`.
 
 Q: How do you select a C++ language standard with GCC/Clang?
 A: The `-std=` flag, e.g.:
@@ -134,9 +99,6 @@ A: The `-std=` flag, e.g.:
 g++ -std=c++17 main.cpp
 ```
 Older GCC versions (8 and 9) need `-std=c++2a` for C++20.
-
-Q: What were the development code names for C++11, C++14, C++17, C++20, C++23, and C++26?
-A: C++0x, C++1y, C++1z, C++2a, C++2b, and C++2c.
 
 Q: Which language standard does learncpp target, and which one should a learner use?
 A: The site targets C++17. Learners should use the latest finalized standard their compiler supports.
