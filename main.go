@@ -10,6 +10,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+
+	"flashcards/internal/cards"
 )
 
 var (
@@ -24,12 +26,12 @@ var (
 )
 
 type model struct {
-	all      []Card          // every loaded card, in file order
+	all      []cards.Card    // every loaded card, in file order
 	decks    []string        // sorted deck names
 	selected map[string]bool // decks currently being studied
 	shuffle  bool
 
-	cards    []Card // cards from the selected decks, in study order
+	cards    []cards.Card // cards from the selected decks, in study order
 	idx      int
 	revealed bool
 	width    int
@@ -37,16 +39,10 @@ type model struct {
 	menu *deckMenu // non-nil while the deck menu is open
 }
 
-// deckName is the name a card's deck is shown under: its file path
-// relative to the loaded directory, without the .md extension.
-func deckName(c Card) string {
-	return strings.TrimSuffix(c.Source, ".md")
-}
-
-func newModel(all []Card, shuffle bool) model {
+func newModel(all []cards.Card, shuffle bool) model {
 	m := model{all: all, shuffle: shuffle, selected: map[string]bool{}}
 	for _, c := range all {
-		d := deckName(c)
+		d := c.Deck()
 		if !m.selected[d] {
 			m.selected[d] = true
 			m.decks = append(m.decks, d)
@@ -61,20 +57,20 @@ func newModel(all []Card, shuffle bool) model {
 // again from the first card. It returns false, changing nothing, if the
 // selection has no cards.
 func (m *model) applySelection(selected map[string]bool) bool {
-	var cards []Card
+	var picked []cards.Card
 	for _, c := range m.all {
-		if selected[deckName(c)] {
-			cards = append(cards, c)
+		if selected[c.Deck()] {
+			picked = append(picked, c)
 		}
 	}
-	if len(cards) == 0 {
+	if len(picked) == 0 {
 		return false
 	}
 	if m.shuffle {
-		shuffleCards(cards)
+		shuffleCards(picked)
 	}
 	m.selected = selected
-	m.cards, m.idx, m.revealed = cards, 0, false
+	m.cards, m.idx, m.revealed = picked, 0, false
 	return true
 }
 
@@ -105,7 +101,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			shuffleCards(m.cards)
 			m.idx, m.revealed = 0, false
 		case "-":
-			m.menu = newDeckMenu(m.decks, m.selected, deckName(m.cards[m.idx]))
+			m.menu = newDeckMenu(m.decks, m.selected, m.cards[m.idx].Deck())
 		}
 	}
 	return m, nil
@@ -126,7 +122,7 @@ func (m model) View() string {
 	c := m.cards[m.idx]
 	var b strings.Builder
 
-	header := fmt.Sprintf("Card %d/%d  ·  %s", m.idx+1, len(m.cards), deckName(c))
+	header := fmt.Sprintf("Card %d/%d  ·  %s", m.idx+1, len(m.cards), c.Deck())
 	if n := m.selectedCount(); n < len(m.decks) {
 		header += fmt.Sprintf("  ·  %d of %d decks", n, len(m.decks))
 	}
@@ -163,8 +159,8 @@ func (m model) selectedCount() int {
 	return n
 }
 
-func shuffleCards(cards []Card) {
-	rand.Shuffle(len(cards), func(i, j int) { cards[i], cards[j] = cards[j], cards[i] })
+func shuffleCards(cs []cards.Card) {
+	rand.Shuffle(len(cs), func(i, j int) { cs[i], cs[j] = cs[j], cs[i] })
 }
 
 func main() {
@@ -182,17 +178,17 @@ func main() {
 		paths = []string{"decks"}
 	}
 
-	cards, err := LoadCards(paths)
+	all, err := cards.Load(paths)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
-	if len(cards) == 0 {
+	if len(all) == 0 {
 		fmt.Fprintln(os.Stderr, "no cards found in", strings.Join(paths, ", "))
 		os.Exit(1)
 	}
 
-	if _, err := tea.NewProgram(newModel(cards, !*noShuffle), tea.WithAltScreen()).Run(); err != nil {
+	if _, err := tea.NewProgram(newModel(all, !*noShuffle), tea.WithAltScreen()).Run(); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}

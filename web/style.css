@@ -1,0 +1,120 @@
+/* Colors follow the terminal version: blue card border, bold question,
+   green answer, gray hints, Monokai code. */
+:root {
+  --bg: #16161a;
+  --fg: #e6e6e6;
+  --muted: #8a8a93;
+  --border: #5c9cf5;
+  --answer: #7ed37e;
+  --error: #f26d6d;
+  --button: #26262d;
+  --button-hover: #32323b;
+  --code-bg: #272822;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.muted, .hint { color: var(--muted); }
+.hint { font-size: 0.85rem; font-style: italic; }
+
+#header { font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+#card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  min-height: 10rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.question { font-weight: 700; }
+.answer {
+  color: var(--answer);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed #3a3a44;
+}
+
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.prose + .prose, .prose + .code, .code + .prose, .code + .code { margin-top: 0.75rem; }
+
+/* Code blocks: keep the Monokai colors, but drop the question's bold. */
+.code { font-weight: 400; }
+.code .lang { color: var(--muted); font-style: italic; font-size: 0.8rem; }
+.code pre.chroma {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: #f8f8f2;
+  overflow-x: auto;
+  font: 0.9rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--button);
+  border: 1px solid #3a3a44;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+button:hover { background: var(--button-hover); }
+button.primary { border-color: var(--border); }
+
+/* Deck menu */
+#menu h1 { font-size: 1.15rem; margin: 0 0 1rem; }
+
+#deck-list { list-style: none; margin: 0; padding: 0; }
+#deck-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+#deck-list li::before {
+  content: " ";
+  width: 1ch;
+  color: var(--border);
+  font-weight: 700;
+}
+#deck-list li.cursor { background: var(--button); }
+#deck-list li.cursor::before { content: ">"; }
+#deck-list input { accent-color: var(--border); margin: 0; }
+#deck-list .count { color: var(--muted); }
+
+.error { color: var(--error); }
+
+/* Phones: give the card and its code more of the narrow screen. */
+@media (max-width: 600px) {
+  main { padding: 1rem 0.75rem; }
+  #card { padding: 1rem; }
+  .code pre.chroma { padding: 0.6rem 0.75rem; font-size: 0.8rem; }
+  .buttons button { flex: 1 1 auto; }
+}

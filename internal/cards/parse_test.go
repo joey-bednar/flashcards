@@ -1,11 +1,11 @@
-package main
+package cards
 
 import (
 	"strings"
 	"testing"
 )
 
-func TestParseCards(t *testing.T) {
+func TestParse(t *testing.T) {
 	input := "# Title, ignored\n\n" +
 		"Q: One?\n" +
 		"A: First answer.\n\n" +
@@ -16,7 +16,7 @@ func TestParseCards(t *testing.T) {
 		"```\n" +
 		"still the answer\n"
 
-	cards, err := ParseCards(strings.NewReader(input), "t.md")
+	cards, err := Parse(strings.NewReader(input), "t.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -32,8 +32,8 @@ func TestParseCards(t *testing.T) {
 	}
 }
 
-func TestParseCardsMissingAnswer(t *testing.T) {
-	_, err := ParseCards(strings.NewReader("Q: lonely\n"), "t.md")
+func TestParseMissingAnswer(t *testing.T) {
+	_, err := Parse(strings.NewReader("Q: lonely\n"), "t.md")
 	if err == nil || !strings.Contains(err.Error(), "t.md:1") {
 		t.Fatalf("want error mentioning t.md:1, got %v", err)
 	}

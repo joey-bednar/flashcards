@@ -7,27 +7,6 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-func TestLexerForRequiredLanguages(t *testing.T) {
-	tags := []string{
-		"python", "py",
-		"go", "golang",
-		"rust", "rs",
-		"cpp", "c++", "cc", "hpp",
-		"c", "h",
-		"javascript", "js",
-		"typescript", "ts",
-		"bash", "sh", "zsh", "shell",
-	}
-	for _, tag := range tags {
-		if lexerFor(tag) == nil {
-			t.Errorf("no lexer for %q", tag)
-		}
-	}
-	if lexerFor("") != nil {
-		t.Error("empty tag should not highlight")
-	}
-}
-
 func TestRenderTextStripsFencesAndHighlights(t *testing.T) {
 	out := renderText("Intro\n```go\nfunc main() {}\n```\nOutro", lipgloss.NewStyle())
 	if strings.Contains(out, "```") {

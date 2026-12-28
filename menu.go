@@ -81,7 +81,7 @@ func (m model) menuView() string {
 	dm := m.menu
 	counts := map[string]int{}
 	for _, c := range m.all {
-		counts[deckName(c)]++
+		counts[c.Deck()]++
 	}
 
 	var b strings.Builder

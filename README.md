@@ -1,8 +1,9 @@
 # flashcards
 
-A terminal flashcard quizzer built with Bubble Tea.
+A flashcard quizzer with two front ends that share the same decks:
+a terminal app built with Bubble Tea, and a static web app for GitHub Pages.
 
-## Usage
+## Terminal app
 
 ```sh
 go run .                      # all cards under ./decks, shuffled
@@ -21,6 +22,30 @@ Each `.md` file is a deck. Press `-` to open the deck menu:
 - `j`/`k` (or arrows) move, `space` toggles a deck, `o` selects only the deck under the cursor
 - `a` selects all decks (or clears them all if they are already selected)
 - `enter` starts studying the selected decks, `esc` (or `-`) closes the menu without changes
+
+## Web app
+
+The web app has the same keys and deck menu as the terminal app, plus buttons
+(and tap-to-reveal) for mouse and phone use. Add `?shuffle=0` to the URL to
+study in file order.
+
+Build it locally into `_site/` and open `_site/index.html` in a browser:
+
+```sh
+go run ./cmd/buildweb             # all decks under ./decks
+go run ./cmd/buildweb -out public decks/learncpp   # other output dir / decks
+```
+
+The build step reuses the Go card parser and renders every card to HTML ahead
+of time (code is highlighted with Chroma, using the same Monokai colors as the
+terminal), so the site is plain HTML/CSS/JS with no runtime dependencies.
+
+### Deploying to GitHub Pages
+
+`.github/workflows/pages.yml` runs the tests, builds the site, and publishes
+it on every push to `main`. One-time setup: in the repository's
+**Settings > Pages**, set **Source** to **GitHub Actions**. The site is then
+served at `https://<user>.github.io/<repo>/`.
 
 ## Card format
 

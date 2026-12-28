@@ -6,9 +6,10 @@ import (
 
 	"github.com/alecthomas/chroma/v2"
 	"github.com/alecthomas/chroma/v2/formatters"
-	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
 	"github.com/charmbracelet/lipgloss"
+
+	"flashcards/internal/cards"
 )
 
 var (
@@ -28,55 +29,29 @@ func pickFormatter() chroma.Formatter {
 	return formatters.Get("terminal256")
 }
 
-// renderText renders card text for display. Prose is drawn with
+// renderText renders card text for the terminal. Prose is drawn with
 // proseStyle; ``` fenced code blocks are syntax highlighted using the
 // language named after the opening fence (e.g. ```python). The fence
 // lines are replaced by a small label naming the language.
 func renderText(text string, proseStyle lipgloss.Style) string {
-	var (
-		out     []string
-		buf     []string
-		inFence bool
-		lang    string
-	)
-
-	flush := func() {
-		if len(buf) == 0 {
-			return
-		}
-		chunk := strings.Join(buf, "\n")
-		if inFence {
-			if lang != "" {
-				out = append(out, langLabel.Render(lang))
-			}
-			out = append(out, highlight(chunk, lang))
-		} else {
-			out = append(out, proseStyle.Render(chunk))
-		}
-		buf = buf[:0]
-	}
-
-	for _, line := range strings.Split(text, "\n") {
-		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "```") {
-			flush()
-			if !inFence {
-				lang = strings.TrimSpace(strings.TrimPrefix(trimmed, "```"))
-			}
-			inFence = !inFence
+	var out []string
+	for _, seg := range cards.Split(text) {
+		if !seg.Code {
+			out = append(out, proseStyle.Render(seg.Text))
 			continue
 		}
-		buf = append(buf, line)
+		if seg.Lang != "" {
+			out = append(out, langLabel.Render(seg.Lang))
+		}
+		out = append(out, highlight(seg.Text, seg.Lang))
 	}
-	flush() // an unclosed fence is still rendered as code
-
 	return strings.Join(out, "\n")
 }
 
 // highlight returns code with ANSI color codes for the given language.
 // Unknown or missing languages are returned without highlighting.
 func highlight(code, lang string) string {
-	lexer := lexerFor(lang)
+	lexer := cards.Lexer(lang)
 	if lexer == nil {
 		return plainCode.Render(code)
 	}
@@ -89,22 +64,4 @@ func highlight(code, lang string) string {
 		return plainCode.Render(code)
 	}
 	return strings.TrimRight(sb.String(), "\n")
-}
-
-// lexerFor maps a fence language tag to a chroma lexer. Chroma already
-// knows most aliases (py, golang, rs, c++, js, ts, sh, ...); a few common
-// extras are added here.
-func lexerFor(lang string) chroma.Lexer {
-	lang = strings.ToLower(lang)
-	switch lang {
-	case "":
-		return nil
-	case "zsh", "shell", "console":
-		lang = "bash"
-	case "cc", "cxx", "hpp", "h++":
-		lang = "cpp"
-	case "h":
-		lang = "c"
-	}
-	return lexers.Get(lang)
 }

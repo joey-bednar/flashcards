@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
+
+	"flashcards/internal/cards"
 )
 
 func press(t *testing.T, m model, keys ...string) model {
@@ -27,7 +29,7 @@ func press(t *testing.T, m model, keys ...string) model {
 }
 
 func testModel() model {
-	return newModel([]Card{
+	return newModel([]cards.Card{
 		{Question: "a1", Answer: "x", Source: "a.md"},
 		{Question: "b1", Answer: "x", Source: "b/b.md"},
 		{Question: "a2", Answer: "x", Source: "a.md"},

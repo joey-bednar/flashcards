@@ -1,2 +1,5 @@
 # Compiled binary
 /flashcards
+
+# Built web app (go run ./cmd/buildweb)
+/_site/

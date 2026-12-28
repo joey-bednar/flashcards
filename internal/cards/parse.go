@@ -1,4 +1,4 @@
-package main
+package cards
 
 import (
 	"bufio"
@@ -17,7 +17,13 @@ type Card struct {
 	Source   string // file the card came from, relative to the root it was loaded from
 }
 
-// ParseCards reads cards from r. The format is:
+// Deck is the name of the deck a card belongs to: its file path relative
+// to the loaded directory, without the .md extension.
+func (c Card) Deck() string {
+	return strings.TrimSuffix(c.Source, ".md")
+}
+
+// Parse reads cards from r. The format is:
 //
 //	Q: question text
 //	A: answer text,
@@ -26,7 +32,7 @@ type Card struct {
 // A card's answer runs until the next "Q:" line. Lines inside ``` code
 // fences are never treated as Q:/A: markers. Text before the first "Q:"
 // (such as a "# Title" heading) is ignored.
-func ParseCards(r io.Reader, source string) ([]Card, error) {
+func Parse(r io.Reader, source string) ([]Card, error) {
 	var (
 		cards   []Card
 		cur     *Card
@@ -95,9 +101,9 @@ func ParseCards(r io.Reader, source string) ([]Card, error) {
 	return cards, nil
 }
 
-// LoadCards loads cards from each path. A path may be a single file or a
+// Load loads cards from each path. A path may be a single file or a
 // directory, which is searched recursively for .md files.
-func LoadCards(paths []string) ([]Card, error) {
+func Load(paths []string) ([]Card, error) {
 	var cards []Card
 	for _, root := range paths {
 		info, err := os.Stat(root)
@@ -143,5 +149,5 @@ func loadFile(path, source string) ([]Card, error) {
 		return nil, err
 	}
 	defer f.Close()
-	return ParseCards(f, source)
+	return Parse(f, source)
 }

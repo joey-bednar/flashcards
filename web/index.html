@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards</title>
+  <link rel="stylesheet" href="chroma.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Study view -->
+    <section id="study">
+      <header id="header" class="muted"></header>
+      <article id="card" tabindex="-1">
+        <div id="question" class="question"></div>
+        <div id="answer" class="answer" hidden></div>
+      </article>
+      <nav class="buttons">
+        <button id="btn-prev" title="Previous card (p)">&larr; Prev</button>
+        <button id="btn-reveal" class="primary" title="Show answer / next card (space)">Show answer</button>
+        <button id="btn-next" title="Next card (n)">Next &rarr;</button>
+        <button id="btn-shuffle" title="Shuffle (s)">Shuffle</button>
+        <button id="btn-decks" title="Choose decks (-)">Decks</button>
+      </nav>
+      <p class="hint" id="study-hint"></p>
+    </section>
+
+    <!-- Deck menu, opened with "-" -->
+    <section id="menu" hidden>
+      <h1>Choose decks to study</h1>
+      <ul id="deck-list" role="listbox" aria-multiselectable="true"></ul>
+      <p id="menu-error" class="error" hidden>Select at least one deck.</p>
+      <nav class="buttons">
+        <button id="btn-all" title="Select all / none (a)">All / none</button>
+        <button id="btn-cancel" title="Close without changes (esc)">Cancel</button>
+        <button id="btn-study" class="primary" title="Study the selected decks (enter)">Study</button>
+      </nav>
+      <p class="hint">j/k: move &middot; space: toggle &middot; o: only this &middot; a: all/none &middot; enter: study &middot; esc: cancel</p>
+    </section>
+  </main>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
