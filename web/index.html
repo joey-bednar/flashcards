@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Personal page: keep it out of search results and archives.
+       Do NOT also block this path in robots.txt, or crawlers can't fetch
+       the page to see this tag and may still list the bare URL. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>Flashcards</title>
   <link rel="stylesheet" href="chroma.css">
   <link rel="stylesheet" href="style.css">
