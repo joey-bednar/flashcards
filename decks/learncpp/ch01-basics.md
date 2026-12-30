@@ -318,6 +318,3 @@ int doubled { num * 2 };          std::cout << doubled; // (2)
 std::cout << num * 2;                                   // (3)
 ```
 A: (3). It uses an expression directly, needs no extra variable, and leaves `num` unchanged. (1) is worst, because it overwrites the original input.
-
-Q: What workflow does learncpp recommend when writing a new program?
-A: Write one small piece at a time, then compile and test it before adding more. If the code compiled before, a new compile error is almost certainly in the lines you just added. Once it works, clean it up: comments, formatting, and simplifying.

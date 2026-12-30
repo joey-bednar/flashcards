@@ -100,9 +100,6 @@ g++ -std=c++17 main.cpp
 ```
 Older GCC versions (8 and 9) need `-std=c++2a` for C++20.
 
-Q: Which language standard does learncpp target, and which one should a learner use?
-A: The site targets C++17. Learners should use the latest finalized standard their compiler supports.
-
 Q: How can a C++ program tell which language standard it was compiled with?
 A: Check the `__cplusplus` macro (on MSVC 2015 and later, use `_MSVC_LANG`, because `__cplusplus` isn't set correctly by default):
 ```cpp
@@ -113,13 +110,3 @@ int main()
     std::cout << __cplusplus << '\n';
 }
 ```
-
-Q: Which `__cplusplus` values correspond to C++11, C++14, C++17, C++20, and C++23?
-A:
-- C++11: `201103L`
-- C++14: `201402L`
-- C++17: `201703L`
-- C++20: `202002L`
-- C++23: `202302L`
-
-(`199711L` means pre-C++11.)
